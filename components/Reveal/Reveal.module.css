@@ -1,0 +1,43 @@
+/* Content stays readable without JS: never use opacity:0 on the root. */
+.root {
+  opacity: 1;
+  will-change: transform;
+  transition-property: transform;
+  transition-duration: 0.55s;
+  transition-timing-function: var(--ease-out);
+}
+
+.fadeUp {
+  transform: translate3d(0, 20px, 0);
+}
+
+.fadeLeft {
+  transform: translate3d(-16px, 0, 0);
+}
+
+.fadeRight {
+  transform: translate3d(16px, 0, 0);
+}
+
+.scale {
+  transform: scale3d(0.98, 0.98, 1);
+}
+
+/* Previous "blur" variant used filter: blur(8px) while hidden, which looked like a blank page. */
+.blur {
+  transform: translate3d(0, 16px, 0);
+  filter: none;
+}
+
+.visible {
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

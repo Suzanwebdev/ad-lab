@@ -1,0 +1,121 @@
+.section {
+  background: radial-gradient(
+      ellipse 70% 50% at 100% 0%,
+      rgba(0, 102, 255, 0.06),
+      transparent 55%
+    ),
+    #0a0a0a;
+}
+
+.intro {
+  max-width: 44rem;
+  margin-bottom: var(--space-4xl);
+}
+
+.kicker {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  font-weight: 600;
+}
+
+.heading {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-head);
+  font-size: clamp(1.85rem, 2.2vw + 1rem, 2.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.lead {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4xl);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .row,
+  .rowReverse {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rowReverse {
+  direction: rtl;
+}
+
+.rowReverse > * {
+  direction: ltr;
+}
+
+.media {
+  position: relative;
+}
+
+.mediaInner {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--color-bg-muted);
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+.mediaInner:hover {
+  transform: translate3d(0, -8px, 0);
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0, 102, 255, 0.25);
+}
+
+.mediaImage {
+  object-fit: contain;
+  object-position: center;
+  transform: scale3d(1, 1, 1);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.mediaInner:hover .mediaImage {
+  transform: scale3d(1.05, 1.05, 1);
+}
+
+.text {
+  padding: var(--space-md) 0;
+}
+
+.index {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.title {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-head);
+  font-size: clamp(1.45rem, 1vw + 1rem, 1.85rem);
+  letter-spacing: -0.03em;
+}
+
+.body {
+  margin: 0;
+  color: var(--color-text-muted);
+  max-width: 30rem;
+}
